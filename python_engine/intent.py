@@ -2,7 +2,8 @@
 AlgoScape Python Commerce Engine - Intent Extraction (Zero API Key Needed)
 """
 import re
-from datetime import datetime
+
+from datetime import datetime, UTC
 from .models import UserIntent
 
 def extract_intent(query: str) -> UserIntent:
@@ -113,6 +114,7 @@ def extract_intent(query: str) -> UserIntent:
         ],
         preferredAttributes=['Durable build', 'High energy efficiency', 'Verified positive sentiment'],
         urgency='Medium',
-        extractedAt=datetime.utcnow().isoformat(),
+        extractedAt=datetime.now(UTC).isoformat(),
+        
         isAiExtracted=True
     )
