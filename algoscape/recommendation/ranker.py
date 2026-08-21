@@ -1,6 +1,6 @@
 """
 AlgoScape Ranking Engine
-Exact parity with /src/engine/scoring.ts rankProducts and compareProducts
+Ranks and compares candidate products based on multi-signal weights.
 """
 from typing import List
 from ..data.models import Product, UserIntent, RankingWeights, ScoredProduct, ComparisonReport, AttributeDelta

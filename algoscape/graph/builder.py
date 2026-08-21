@@ -1,6 +1,5 @@
 """
 AlgoScape Knowledge Graph Builder
-Exact parity with /src/engine/graph.ts
 Constructs multi-relational graphs linking Users, Intents, Strategies, Categories, Products, Merchants, and Signals.
 """
 from typing import List, Dict, Any, Set

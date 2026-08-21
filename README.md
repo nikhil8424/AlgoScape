@@ -1,7 +1,7 @@
 # AlgoScape — Explainable AI for Agentic Product Discovery, Growth & Commerce
 
 > **Target:** Razorpay AI Builder Internship 2026 — Track 1: AI Growth & Agentic Commerce  
-> **Tagline:** Transparent, auditable, and growth-optimized multi-signal AI engine powering next-generation autonomous shopping agents with full Python 3.10 engine support & Zero-API-Key requirement.
+> **Tagline:** Transparent, auditable, and growth-optimized multi-signal AI engine powering next-generation autonomous shopping agents with pure Python 3.10 & Streamlit.
 
 ---
 
@@ -12,46 +12,64 @@ Modern e-commerce search algorithms and emerging AI shopping agents operate as o
 2. **Merchant Inequity & High Gini Concentration:** Long-tail, artisan, and D2C challenger merchants suffer severe discovery suppression, while top-volume brands capture over 70% of impression share.
 3. **Unchecked Algorithmic Disparities:** Subtle shifts in price sensitivity, fulfillment speed, or user location cause disproportionate ranking penalties without auditable safeguards.
 
-**AlgoScape** solves this by introducing a **fully interpretable, multi-signal Agentic Commerce Engine**. It converts natural language shopper queries into structured intent vectors, computes exact linear feature attributions across 8 transparent ranking dimensions, visualizes the decision graph in interactive 2D/3D topology, provides counterfactual fairness audits, and simulates business growth trade-offs across 1,000 synthetic shopping sessions — **with zero external API key requirements**.
+**AlgoScape** solves this by introducing a **fully interpretable, multi-signal Agentic Commerce Engine**. It converts natural language shopper queries into structured intent vectors, computes exact linear feature attributions across 8 transparent ranking dimensions, visualizes the decision graph in interactive 3D topology, provides counterfactual fairness audits, and simulates business growth trade-offs across 1,000 synthetic shopping sessions — **with zero external API key requirements**.
 
 ---
 
-## 🐍 Python Engine Implementation (`/python_engine/`)
+## 🐍 Python Architecture (`algoscape/`)
 
-AlgoScape features a complete, standalone, production-ready Python 3.10 implementation of the entire commerce engine:
+AlgoScape is built with a pure Python 3.10 architecture powered by Streamlit:
 
 ```
-python_engine/
-├── models.py            # Dataclasses for Products, Merchants, Intent, Weights, and Metrics
-├── intent.py            # Zero-API-key deterministic natural language intent parser
-├── scoring.py           # 8-signal scoring, normalization, and feature attribution
-├── simulation.py        # 500-session LCG simulation, Gini coefficient & Shannon entropy
-├── counterfactual.py    # Controlled counterfactual fairness and disparity audit tests
-├── graph.py             # Relational 8-type node & edge knowledge graph generator
-├── test_engine.py       # Comprehensive unit tests validating all mathematical invariants
-└── main.py              # Interactive CLI entry point
+algoscape/
+├── app.py                   # Root Streamlit Entry Point
+├── requirements.txt         # Pure Python dependencies
+├── .env.example             # Optional environment configuration
+├── README.md                # Project documentation
+│
+├── algoscape/
+│   ├── ai/                  # Natural Language Intent Parser & Optional Gemini Fallback
+│   ├── data/                # Typed models, Catalog (108 SKUs), 12 Merchants & Categories
+│   ├── explainability/      # Waterfall feature attribution & pairwise rank comparisons
+│   ├── fairness/            # Counterfactual sensitivity testing & disparity audits
+│   ├── graph/               # Commerce Knowledge Graph topology & 3D visualizations
+│   ├── growth/              # 1,000-session Monte Carlo simulator, Gini & Shannon entropy
+│   ├── recommendation/      # 8-signal scoring, normalization & ranking strategies
+│   └── ui/                  # Streamlit dashboards, tabs & interactive components
+│
+└── tests/
+    └── test_parity.py       # Full mathematical & algorithmic verification test suite
 ```
 
-### Running the Python Engine & Tests
+---
 
+## 🚀 Running AlgoScape
+
+### 1. Install Dependencies
 ```bash
-# Run the Python Engine CLI demo:
-python3 -m python_engine.main "Find affordable wireless headphones for travel under ₹5,000"
+pip install -r requirements.txt
+```
 
-# Run the Comprehensive Python Unit & Math Test Suite:
-python3 -m unittest python_engine/test_engine.py
+### 2. Run the Streamlit Application
+```bash
+streamlit run app.py
+```
+
+### 3. Run the Unit & Parity Test Suite
+```bash
+PYTHONPATH=. python3 tests/test_parity.py
 ```
 
 ---
 
 ## 🚀 Key Highlights & Innovations
 
-- 🧠 **Autonomous Zero-API-Key Discovery:** Instant, zero-latency deterministic intent parser extracting budgets, categories, and constraints without requiring any external Gemini API keys.
+- 🧠 **Autonomous Zero-API-Key Discovery:** Instant, zero-latency deterministic intent parser extracting budgets, categories, and constraints without requiring external Gemini API keys.
 - ⚖️ **Mathematical Feature Attribution:** 8 explicit scoring signals (Intent Match, Semantic Fit, Offer Value, Price Fit, Quality Signal, Popularity, Recency, Merchant Reliability) with exact waterfall point breakdowns — zero hallucinated scores.
 - 🔍 **"Why Recommended?" & Pairwise Comparator:** Instant explainability showing positive drivers, score constraints, and exact dimensional point spreads answering *"Why wasn't Product B ranked #1?"*
 - 📈 **Growth & Trade-off Analytics:** Deterministic simulation engine computing Conversion Proxy Rate, CTR Proxy, Acceptance Rate, Shannon Diversity Entropy ($H$), and Gini Concentration Index ($\text{Gini}$).
 - 🛡️ **Responsible AI & Counterfactual Audits:** Controlled single-variable sensitivity tests evaluating budget elasticity and fulfillment urgency biases.
-- 🌐 **Interactive Commerce Knowledge Graph:** Relational topology interconnecting Users, Intents, Strategies, Categories, Products, Merchants, and Offers in orbital 2D and 3D Canvas views.
+- 🌐 **Interactive Commerce Knowledge Graph:** Relational topology interconnecting Users, Intents, Strategies, Categories, Products, Merchants, and Offers in 3D views.
 - 💳 **Non-Custodial Payment Sandbox:** Architectural guardrail separating AI recommendation logic from payment execution.
 
 ---
@@ -73,17 +91,3 @@ where $y_{(1)} \le y_{(2)} \le \dots \le y_{(n)}$ are sorted impression counts a
 $$H_{\text{norm}} = \frac{-\sum_{j=1}^{N} p_j \log_2(p_j)}{\log_2(N)}$$
 where $p_j = \frac{\text{impressions}_j}{\text{total impressions}}$ and $N$ is catalog size.
 
----
-
-## 🛠️ Web Application Execution
-
-```bash
-# Start development server
-npm run dev
-
-# Compile production bundle
-npm run build
-
-# Start production server
-npm start
-```

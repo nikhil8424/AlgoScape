@@ -1,6 +1,5 @@
 """
 AlgoScape Data Models (Python 3.10 Dataclasses)
-Exact parity with TypeScript interfaces in /src/types.ts
 """
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional, Any, Literal

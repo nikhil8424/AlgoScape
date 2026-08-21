@@ -1,6 +1,6 @@
 """
 AlgoScape Ranking Strategies
-Exact parity with /src/engine/strategies.ts
+Configured ranking weights and preset strategies.
 """
 from typing import List
 from ..data.models import RankingStrategy, RankingWeights

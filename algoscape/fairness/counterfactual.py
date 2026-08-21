@@ -1,6 +1,6 @@
 """
 AlgoScape Counterfactual Audit Engine
-Exact parity with /src/engine/counterfactual.ts
+Conducts controlled sensitivity testing and algorithmic disparity audits.
 """
 import time
 from typing import List, Callable, Dict, Any

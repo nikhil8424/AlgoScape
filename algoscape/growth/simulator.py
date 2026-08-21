@@ -1,6 +1,6 @@
 """
 AlgoScape Growth & Multi-Session Simulator
-Exact parity with /src/engine/simulation.ts
+Deterministic Monte Carlo marketplace simulation with Gini and Shannon metrics.
 """
 import math
 from typing import List, Dict, Any

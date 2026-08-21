@@ -1,6 +1,6 @@
 """
 AlgoScape Scoring Engine
-Exact parity with /src/engine/scoring.ts
+Computes 8-signal scores, linear weights, and feature attribution.
 """
 import math
 import re

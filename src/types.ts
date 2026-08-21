@@ -1,3 +1,30 @@
+export interface Merchant {
+  id: string;
+  name: string;
+  tier: string;
+  category: string;
+  productCount: number;
+  reliabilityScore: number;
+  settlementSpeed: string;
+  rating: number;
+  logo: string;
+  foundedYear: number;
+  location: string;
+  badge: string;
+  simulatedImpressions?: number;
+  simulatedAcceptances?: number;
+  simulatedCtr?: number;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  icon: string;
+  subcategories: string[];
+  description: string;
+  averagePrice: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -15,69 +42,40 @@ export interface Product {
   description: string;
   imageUrl: string;
   inStock: boolean;
-  // Deterministic raw signals (0-100 scale)
-  popularityScore: number;       // Historical clicks & demand
-  recencyScore: number;          // Newness/freshness
-  qualityScore: number;          // Return rate, verified reviews & build rating
-  offerScore: number;            // Discount depth & value incentive
-  merchantReliabilityScore: number; // Fulfillment speed & dispute rate
+  popularityScore: number;
+  recencyScore: number;
+  qualityScore: number;
+  offerScore: number;
+  merchantReliabilityScore: number;
   tags: string[];
-  targetAudience?: string[];
-  useCases?: string[];
-}
-
-export interface Merchant {
-  id: string;
-  name: string;
-  tier: 'Enterprise' | 'Growth' | 'Emerging' | 'Artisan';
-  category: string;
-  productCount: number;
-  reliabilityScore: number; // 0-100
-  settlementSpeed: string;
-  rating: number;
-  logo: string;
-  foundedYear: number;
-  location: string;
-  badge: string;
-  simulatedImpressions?: number;
-  simulatedAcceptances?: number;
-  simulatedCtr?: number;
-}
-
-export interface CategoryInfo {
-  id: string;
-  name: string;
-  icon: string;
-  subcategories: string[];
-  description: string;
-  averagePrice: number;
+  targetAudience?: string[] | null;
+  useCases?: string[] | null;
 }
 
 export interface UserIntent {
   rawQuery: string;
   category: string;
-  subcategory?: string;
   purpose: string;
   budgetMax: number;
-  budgetMin?: number;
   priorities: string[];
   constraints: string[];
   preferredAttributes: string[];
-  urgency: 'Low' | 'Medium' | 'High';
-  targetAudience?: string;
-  extractedAt: string;
-  isAiExtracted: boolean;
+  urgency: string;
+  subcategory?: string | null;
+  targetAudience?: string | null;
+  extractedAt?: string;
+  isAiExtracted?: boolean;
 }
 
 export interface RankingWeights {
-  intentMatch: number;        // w1: Semantic & keyword alignment with goal
-  semanticSimilarity: number; // w2: Feature & attribute similarity
-  offerValue: number;         // w3: Discount & merchant promotions
-  priceFit: number;           // w4: Closeness to user budget sweet-spot
-  qualitySignal: number;      // w5: Verified ratings & quality score
-  popularity: number;         // w6: Historical demand & acceptance
-  recency: number;            // w7: New arrival & catalog freshness
-  merchantReliability: number;// w8: Fulfillment speed & reputation
+  intentMatch: number;
+  semanticSimilarity: number;
+  offerValue: number;
+  priceFit: number;
+  qualitySignal: number;
+  popularity: number;
+  recency: number;
+  merchantReliability: number;
 }
 
 export interface RankingStrategy {
@@ -90,26 +88,34 @@ export interface RankingStrategy {
 }
 
 export interface FeatureContribution {
-  featureKey: keyof RankingWeights;
+  featureKey: string;
   label: string;
   weightPercent: number;
-  rawSignalScore: number;   // 0-100
-  weightedPoints: number;   // e.g. 28.5 out of 100
-  contributionShare: number; // % of total score
-  sentiment: 'positive' | 'neutral' | 'negative';
+  rawSignalScore: number;
+  weightedPoints: number;
+  contributionShare: number;
+  sentiment: 'positive' | 'neutral' | 'negative' | string;
   explanationNote: string;
 }
 
 export interface ScoredProduct {
   product: Product;
-  finalScore: number;       // 0-100
-  matchPercentage: number;  // 0-100
+  finalScore: number;
+  matchPercentage: number;
   rank: number;
   featureContributions: FeatureContribution[];
   topPositiveFactor: string;
   topNegativeFactor: string;
   plainExplanation: string;
-  isTopRecommendation: boolean;
+  isTopRecommendation?: boolean;
+}
+
+export interface AttributeDelta {
+  label: string;
+  scoreA: number;
+  scoreB: number;
+  delta: number;
+  winner: string;
 }
 
 export interface ComparisonReport {
@@ -117,29 +123,23 @@ export interface ComparisonReport {
   productB: ScoredProduct;
   scoreDifference: number;
   winnerId: string;
-  attributeDeltas: {
-    label: string;
-    scoreA: number;
-    scoreB: number;
-    delta: number;
-    winner: 'A' | 'B' | 'TIE';
-  }[];
+  attributeDeltas: AttributeDelta[];
   verdictSummary: string;
   whyNotBExplanation: string;
 }
 
 export interface GrowthMetrics {
   totalInteractions: number;
-  recommendationAcceptanceRate: number; // e.g. 68.4%
-  clickThroughProxy: number;            // e.g. 24.2%
-  conversionProxyRate: number;          // e.g. 11.5%
-  averageOrderValue: number;            // e.g. ₹3,450
-  averageRecommendationScore: number;   // e.g. 88.2
-  catalogCoveragePercent: number;       // e.g. 74.5%
-  merchantCoveragePercent: number;      // e.g. 91.0%
-  diversityIndex: number;               // 0-1.0 (e.g. 0.82)
-  giniConcentrationIndex: number;       // 0-1.0 (lower is more distributed)
-  longTailExposureRate: number;         // e.g. 38.0%
+  recommendationAcceptanceRate: number;
+  clickThroughProxy: number;
+  conversionProxyRate: number;
+  averageOrderValue: number;
+  averageRecommendationScore: number;
+  catalogCoveragePercent: number;
+  merchantCoveragePercent: number;
+  diversityIndex: number;
+  giniConcentrationIndex: number;
+  longTailExposureRate: number;
 }
 
 export interface StrategySimulationResult {
@@ -151,6 +151,26 @@ export interface StrategySimulationResult {
   scoreDistribution: { range: string; count: number }[];
 }
 
+export interface RankDelta {
+  productId: string;
+  productName: string;
+  category: string;
+  merchantName: string;
+  baselineRank: number;
+  counterfactualRank: number;
+  rankShift: number;
+  baselineScore: number;
+  counterfactualScore: number;
+}
+
+export interface DisparityMetrics {
+  avgRankShift: number;
+  maxRankShift: number;
+  merchantExposureShift: number;
+  priceTierShift: number;
+  top3TurnoverPct?: number;
+}
+
 export interface CounterfactualTestResult {
   id: string;
   testName: string;
@@ -160,47 +180,26 @@ export interface CounterfactualTestResult {
   changedParameter: string;
   baselineTopProduct: ScoredProduct;
   counterfactualTopProduct: ScoredProduct;
-  rankDeltas: {
-    productId: string;
-    productName: string;
-    category: string;
-    merchantName: string;
-    baselineRank: number;
-    counterfactualRank: number;
-    rankShift: number; // e.g. -3 or +2
-    baselineScore: number;
-    counterfactualScore: number;
-  }[];
+  rankDeltas: RankDelta[];
   disparitySignalDetected: boolean;
-  disparityMetrics: {
-    avgRankShift: number;
-    maxRankShift: number;
-    merchantExposureShift: number;
-    priceTierShift: number;
-  };
+  disparityMetrics: DisparityMetrics;
   auditVerdict: string;
 }
 
 export interface GraphNode {
   id: string;
   name: string;
-  type: 'User' | 'Intent' | 'Product' | 'Merchant' | 'Category' | 'Offer' | 'Feature' | 'Strategy';
-  category?: string;
+  type: string;
   val: number;
-  color?: string;
-  x?: number;
-  y?: number;
-  z?: number;
-  vx?: number;
-  vy?: number;
-  metadata?: Record<string, string | number | boolean>;
+  color: string;
+  metadata?: Record<string, any> | null;
 }
 
 export interface GraphEdge {
   id: string;
   source: string;
   target: string;
-  relationship: 'HAS_INTENT' | 'MATCHES' | 'SOLD_BY' | 'BELONGS_TO' | 'HAS_OFFER' | 'RECOMMENDS' | 'SIMILAR_TO' | 'INFLUENCES';
+  relationship: string;
   weight: number;
   highlighted?: boolean;
 }
@@ -210,15 +209,7 @@ export interface CommerceKnowledgeGraph {
   edges: GraphEdge[];
 }
 
-export type ViewTab =
-  | 'overview'
-  | 'shopping-agent'
-  | 'recommendations'
-  | 'why-recommended'
-  | 'growth-analytics'
-  | 'ranking-lab'
-  | 'fairness-trust'
-  | 'commerce-graph'
-  | 'merchant-intelligence'
-  | 'catalog-coverage'
-  | 'system-settings';
+// Aliases for compatibility
+export type SimulationResult = StrategySimulationResult;
+export type CounterfactualAuditResult = CounterfactualTestResult;
+export type CommerceGraph = CommerceKnowledgeGraph;
